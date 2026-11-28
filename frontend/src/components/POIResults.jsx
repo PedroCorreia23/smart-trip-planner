@@ -21,6 +21,7 @@ export default function POIResults({
 }) {
   const INITIAL_VISIBLE_COUNT = 6
   return (
+    className="poi-load-more-button"
     {!loading && !error && visibleCount < pois.length && (
   <button
     type="button"

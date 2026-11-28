@@ -661,3 +661,21 @@
     outline: 3px solid #93c5fd;
     outline-offset: -3px;
 }
+
+.poi-load-more-button {
+  display: block;
+  margin: 24px auto;
+  padding: 10px 24px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.poi-load-more-button:hover {
+  background-color: #2563eb;
+  color: white;
+}
