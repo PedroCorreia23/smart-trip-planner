@@ -1,5 +1,6 @@
-
 import { useState } from "react"
+
+const INITIAL_VISIBLE_COUNT = 6
 
 const categories = [
   { value: "museum", label: "Museums" },
@@ -7,8 +8,6 @@ const categories = [
   { value: "park", label: "Parks" },
   { value: "attraction", label: "Attractions" },
 ]
-
-const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT)
 
 export default function POIResults({
   pois,
@@ -19,17 +18,9 @@ export default function POIResults({
   selectedPOIs,
   onTogglePOI,
 }) {
-  const INITIAL_VISIBLE_COUNT = 6
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT)
+
   return (
-    className="poi-load-more-button"
-    {!loading && !error && visibleCount < pois.length && (
-  <button
-    type="button"
-    onClick={() => setVisibleCount((prev) => prev + 6)}
-  >
-    Load More
-  </button>
-)}
     <section className="poi-results" aria-labelledby="poi-heading">
       <h2 id="poi-heading">Discover Places to Visit</h2>
 
@@ -72,17 +63,19 @@ export default function POIResults({
               <div
                 className={`poi-card ${
                   isSelected ? "poi-card--selected" : ""
-                  
                 }`}
-                
                 key={poi.id}
               >
                 <div className="poi-card-select-area">
                   {isSelected && (
-                    <span className="poi-selected-indicator" aria-hidden="true">
+                    <span
+                      className="poi-selected-indicator"
+                      aria-hidden="true"
+                    >
                       ✓
                     </span>
                   )}
+
                   {poi.image_url ? (
                     <img
                       className="poi-image"
@@ -135,6 +128,18 @@ export default function POIResults({
             )
           })}
         </div>
+      )}
+
+      {!loading && !error && visibleCount < pois.length && (
+        <button
+          type="button"
+          className="poi-load-more-button"
+          onClick={() =>
+            setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)
+          }
+        >
+          Load More
+        </button>
       )}
     </section>
   )
