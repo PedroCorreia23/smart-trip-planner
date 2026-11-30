@@ -36,7 +36,12 @@ export default function POIResults({
             className={`poi-category-button ${
               category === item.value ? "active" : ""
             }`}
-            onClick={() => onCategoryChange(item.value)}
+            onClick={() => {
+            if (category !== item.value) {
+              setVisibleCount(INITIAL_VISIBLE_COUNT)
+              onCategoryChange(item.value)
+            }
+}}
             aria-pressed={category === item.value}
           >
             {item.label}
