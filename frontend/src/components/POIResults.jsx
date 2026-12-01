@@ -136,6 +136,11 @@ export default function POIResults({
       )}
 
       {!loading && !error && visibleCount < pois.length && (
+        {!loading && !error && pois.length > 0 && (
+  <p className="poi-results-count">
+    Showing {Math.min(visibleCount, pois.length)} of {pois.length} places
+  </p>
+)}
         <button
           type="button"
           className="poi-load-more-button"

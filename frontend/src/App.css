@@ -678,4 +678,11 @@
 .poi-load-more-button:hover {
   background-color: #2563eb;
   color: white;
-}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+}               
+
+.poi-results-count {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 16px;
+}
