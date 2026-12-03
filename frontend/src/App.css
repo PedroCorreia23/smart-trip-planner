@@ -691,3 +691,7 @@
   outline: 3px solid #93c5fd;
   outline-offset: 3px;
 }
+
+.poi-load-more-button:active {
+  transform: scale(0.98);
+}
