@@ -146,7 +146,9 @@ export default function POIResults({
           type="button"
           className="poi-load-more-button"
           onClick={() =>
-            setVisibleCount((prev) => prev + INITIAL_VISIBLE_COUNT)
+            setVisibleCount((prev) =>
+              Math.min(prev + INITIAL_VISIBLE_COUNT, pois.length)
+            )
           }
         >
           Load More
