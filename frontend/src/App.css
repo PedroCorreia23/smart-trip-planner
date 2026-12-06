@@ -672,7 +672,7 @@
   color: #2563eb;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
 }
 
 .poi-load-more-button:hover {
@@ -695,3 +695,4 @@
 .poi-load-more-button:active {
   transform: scale(0.98);
 }
+
