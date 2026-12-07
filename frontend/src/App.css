@@ -696,3 +696,12 @@
   transform: scale(0.98);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .poi-load-more-button {
+    transition: none;
+  }
+
+  .poi-load-more-button:active {
+    transform: none;
+  }
+}
