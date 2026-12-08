@@ -675,11 +675,12 @@
   transition: background-color 0.2s, color 0.2s, transform 0.15s;
 }
 
-.poi-load-more-button:hover {
-  background-color: #2563eb;
-  color: white;
-}               
-
+@media (hover: hover) {
+  .poi-load-more-button:hover {
+    background-color: #2563eb;
+    color: white;
+  }
+}
 .poi-results-count {
   text-align: center;
   font-size: 0.9rem;
