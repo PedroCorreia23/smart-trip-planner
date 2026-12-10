@@ -686,6 +686,7 @@
   font-size: 0.9rem;
   color: #64748b;
   margin-top: 16px;
+  font-variant-numeric: tabular-nums; 
 }
 
 .poi-load-more-button:focus-visible {
