@@ -679,6 +679,7 @@
   .poi-load-more-button:hover {
     background-color: #2563eb;
     color: white;
+    min-height: 44px;
   }
 }
 .poi-results-count {
