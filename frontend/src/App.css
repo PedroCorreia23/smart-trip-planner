@@ -708,3 +708,7 @@
     transform: none;
   }
 }
+
+.poi-card-select-area > p:not(.poi-placeholder) {
+  text-transform: capitalize;
+}
