@@ -264,6 +264,7 @@
   width: 100%;
   height: 180px;
   object-fit: cover;
+  background-color: #f3f4f6;
 }
 
 .poi-placeholder {
