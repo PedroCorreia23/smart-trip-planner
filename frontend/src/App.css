@@ -712,4 +712,5 @@
 
 .poi-card-select-area > p:not(.poi-placeholder) {
   text-transform: capitalize;
+  padding: 0 12px 12px;
 }
