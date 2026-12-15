@@ -312,7 +312,13 @@ async def test_get_wikidata_id_request_error(mock_place_details, error_type):
     "category, expected_geoapify_category",
     [
         ("museum", "entertainment.museum"),
-        ("monument", "tourism.sights"),
+        (
+            "monument",
+            "tourism.sights.memorial.monument,"
+            "tourism.sights.castle,"
+            "tourism.sights.tower,"
+            "tourism.sights.place_of_worship.cathedral",
+        ),
         ("park", "leisure.park"),
         ("attraction", "tourism.attraction"),
     ],

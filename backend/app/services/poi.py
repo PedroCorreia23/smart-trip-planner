@@ -10,7 +10,14 @@ logger = logging.getLogger(__name__)
 
 POI_CATEGORIES = {
     "museum": "entertainment.museum",
-    "monument": "tourism.sights",
+    "monument": ",".join(
+        [
+            "tourism.sights.memorial.monument",
+            "tourism.sights.castle",
+            "tourism.sights.tower",
+            "tourism.sights.place_of_worship.cathedral",
+        ]
+    ),
     "park": "leisure.park",
     "attraction": "tourism.attraction",
 }
