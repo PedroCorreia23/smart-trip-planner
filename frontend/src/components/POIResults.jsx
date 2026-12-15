@@ -1,3 +1,6 @@
+import { useState } from "react"
+
+const INITIAL_VISIBLE_COUNT = 6
 
 const categories = [
   { value: "museum", label: "Museums" },
@@ -15,6 +18,8 @@ export default function POIResults({
   selectedPOIs,
   onTogglePOI,
 }) {
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT)
+
   return (
     <section className="poi-results" aria-labelledby="poi-heading">
       <h2 id="poi-heading">Discover Places to Visit</h2>
@@ -31,7 +36,12 @@ export default function POIResults({
             className={`poi-category-button ${
               category === item.value ? "active" : ""
             }`}
-            onClick={() => onCategoryChange(item.value)}
+            onClick={() => {
+            if (category !== item.value) {
+              setVisibleCount(INITIAL_VISIBLE_COUNT)
+              onCategoryChange(item.value)
+            }
+}}
             aria-pressed={category === item.value}
           >
             {item.label}
@@ -49,7 +59,7 @@ export default function POIResults({
         <p>No places found near this destination.</p>
       ) : (
         <div className="poi-grid">
-          {pois.map((poi) => {
+          {pois.slice(0, visibleCount).map((poi) => {
             const isSelected = selectedPOIs.some(
               (selected) => selected.id === poi.id
             )
@@ -58,17 +68,19 @@ export default function POIResults({
               <div
                 className={`poi-card ${
                   isSelected ? "poi-card--selected" : ""
-                  
                 }`}
-                
                 key={poi.id}
               >
                 <div className="poi-card-select-area">
                   {isSelected && (
-                    <span className="poi-selected-indicator" aria-hidden="true">
+                    <span
+                      className="poi-selected-indicator"
+                      aria-hidden="true"
+                    >
                       ✓
                     </span>
                   )}
+
                   {poi.image_url ? (
                     <img
                       className="poi-image"
@@ -121,6 +133,26 @@ export default function POIResults({
             )
           })}
         </div>
+      )}
+
+            {!loading && !error && pois.length > 0 && (
+        <p className="poi-results-count" aria-live="polite">
+          Showing {Math.min(visibleCount, pois.length)} of {pois.length} places
+        </p>
+      )}
+
+      {!loading && !error && visibleCount < pois.length && (
+        <button
+          type="button"
+          className="poi-load-more-button"
+          onClick={() =>
+            setVisibleCount((prev) =>
+              Math.min(prev + INITIAL_VISIBLE_COUNT, pois.length)
+            )
+          }
+        >
+          Load More
+        </button>
       )}
     </section>
   )

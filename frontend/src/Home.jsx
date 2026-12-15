@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useRef } from "react"
 import "./App.css"
 import TripSearchForm from "./components/TripSearchForm"
@@ -11,6 +10,9 @@ export default function Home() {
     const [tripResult, setTripResult] = useState(null)
     const [loadingState, setLoadingState] = useState(false)
     const [errorState, setErrorState] = useState(null)
+
+    // NEW: Trip search identifier
+    const [tripSearchId, setTripSearchId] = useState(0)
 
     const [poiResults, setPoiResults] = useState([])
     const [poiLoading, setPoiLoading] = useState(false)
@@ -122,6 +124,9 @@ export default function Home() {
         clearItinerary()
         setTripResult(data)
         setSelectedPOIs([])
+
+        // NEW: Reset POIResults on every successful trip search
+        setTripSearchId((prev) => prev + 1)
     }
 
     function handleTogglePOI(poi) {
@@ -215,9 +220,9 @@ export default function Home() {
     }
 
     const activeDayPOIs =
-    selectedDay !== null
-        ? itinerary?.days[selectedDay]?.pois ?? []
-        : []
+        selectedDay !== null
+            ? itinerary?.days[selectedDay]?.pois ?? []
+            : []
 
     return (
         <div className="home-page">
@@ -238,7 +243,9 @@ export default function Home() {
                 <>
                     <TripResults tripResult={tripResult} />
 
+                    {/* NEW: Reset component state when search ID changes */}
                     <POIResults
+                        key={tripSearchId}
                         pois={poiResults}
                         category={poiCategory}
                         onCategoryChange={setPoiCategory}
@@ -290,21 +297,21 @@ export default function Home() {
                         )}
 
                         {itinerary && (
-                        <>
-                            <p role="status">
-                                Itinerary generated successfully!
-                                {" "}
-                                {itinerary.days.length} days created.
-                            </p>
+                            <>
+                                <p role="status">
+                                    Itinerary generated successfully!
+                                    {" "}
+                                    {itinerary.days.length} days created.
+                                </p>
 
-                            <ItineraryResults
-                                itinerary={itinerary}
-                                selectedDay={selectedDay}
-                                onSelectDay={setSelectedDay}
-                            />
-                        </>
-                    )}
-                    </section>  
+                                <ItineraryResults
+                                    itinerary={itinerary}
+                                    selectedDay={selectedDay}
+                                    onSelectDay={setSelectedDay}
+                                />
+                            </>
+                        )}
+                    </section>
                 </>
             )}
         </div>

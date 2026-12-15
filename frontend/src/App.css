@@ -264,6 +264,7 @@
   width: 100%;
   height: 180px;
   object-fit: cover;
+  background-color: #f3f4f6;
 }
 
 .poi-placeholder {
@@ -660,4 +661,57 @@
 .itinerary-day-select:focus-visible {
     outline: 3px solid #93c5fd;
     outline-offset: -3px;
+}
+
+.poi-load-more-button {
+  display: block;
+  margin: 24px auto;
+  padding: 10px 24px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+
+@media (hover: hover) {
+  .poi-load-more-button:hover {
+    background-color: #2563eb;
+    color: white;
+
+  }
+}
+.poi-results-count {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums; 
+}
+
+.poi-load-more-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.poi-load-more-button:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poi-load-more-button {
+    transition: none;
+  }
+
+  .poi-load-more-button:active {
+    transform: none;
+  }
+}
+
+.poi-card-select-area > p:not(.poi-placeholder) {
+  text-transform: capitalize;
+  padding: 0 12px 12px;
 }
