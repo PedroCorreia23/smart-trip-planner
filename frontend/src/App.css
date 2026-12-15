@@ -672,6 +672,7 @@
   background: transparent;
   color: #2563eb;
   font-weight: 600;
+  min-height: 44px;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s, transform 0.15s;
 }
@@ -680,7 +681,7 @@
   .poi-load-more-button:hover {
     background-color: #2563eb;
     color: white;
-    min-height: 44px;
+
   }
 }
 .poi-results-count {
