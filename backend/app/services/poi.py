@@ -23,6 +23,33 @@ POI_CATEGORIES = {
 }
 
 
+def select_poi_category(
+    categories: list[str],
+    requested_category: str,
+) -> str:
+    if not categories:
+        return "unknown"
+
+    expected_categories = POI_CATEGORIES[requested_category].split(",")
+
+    matching_categories = [
+        category
+        for category in categories
+        if any(
+            category == expected or category.startswith(f"{expected}.")
+            for expected in expected_categories
+        )
+    ]
+
+    if matching_categories:
+        return max(
+            matching_categories,
+            key=lambda category: category.count("."),
+        )
+
+    return categories[0]
+
+
 class POIService:
     async def get_pois(
         self, lat: float, lon: float, radius: int = 5000, category: str = "museum"
@@ -72,8 +99,8 @@ class POIService:
 
                     seen_pois.add(poi_key)
 
-                    categories = properties.get("categories", [])
-                    category = categories[0] if categories else "unknown"
+                    categories = properties.get("categories") or []
+                    poi_category = select_poi_category(categories, category)
 
                     wiki_data = properties.get("wiki_and_media") or {}
                     wikidata_id = wiki_data.get("wikidata")
@@ -81,7 +108,7 @@ class POIService:
                     poi = POIInfo(
                         id=place_id,
                         name=name,
-                        category=category,
+                        category=poi_category,
                         lat=poi_lat,
                         lon=poi_lon,
                         wikidata_id=wikidata_id,
