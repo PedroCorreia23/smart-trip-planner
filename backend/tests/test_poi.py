@@ -5,7 +5,7 @@ import pytest
 
 from app.domain.schemas import POIInfo
 from app.exceptions import ExternalServiceError
-from app.services.poi import POIService
+from app.services.poi import POIService, select_poi_category
 
 
 @pytest.fixture
@@ -510,3 +510,15 @@ async def test_get_pois_removes_duplicates():
     # Assert
     assert len(pois) == 2
     assert [poi.id for poi in pois] == ["123", "789"]
+
+def test_select_poi_category_prefers_relevant_category():
+    categories = [
+        "building",
+        "tourism",
+        "tourism.sights",
+        "tourism.sights.castle",
+    ]
+
+    result = select_poi_category(categories, "monument")
+
+    assert result == "tourism.sights.castle"
